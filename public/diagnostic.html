@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KokaviYAH's Guard - BaseAgent Diagnostic</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #1a1a1a;
+            color: #00ff00;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            color: #00ffff;
+            text-align: center;
+            border-bottom: 2px solid #00ffff;
+            padding-bottom: 10px;
+        }
+        .console {
+            background-color: #000;
+            border: 1px solid #00ff00;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .error {
+            color: #ff0000;
+        }
+        .success {
+            color: #00ff00;
+        }
+        .warning {
+            color: #ffff00;
+        }
+        .info {
+            color: #00ffff;
+        }
+        button {
+            background-color: #00ff00;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #00cc00;
+        }
+        .diagnostic-section {
+            border: 1px solid #444;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background-color: #0a0a0a;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 KokaviYAH's Guard - BaseAgent Diagnostic Tool</h1>
+    
+    <div class="diagnostic-section">
+        <h2>Diagnostic Controls</h2>
+        <button onclick="runDiagnostic()">Run Full Diagnostic</button>
+        <button onclick="clearConsole()">Clear Console</button>
+        <button onclick="window.location.reload()">Reload Page</button>
+    </div>
+
+    <div class="console" id="console">
+        <div class="log-entry info">KokaviYAH's Guard Diagnostic Tool Ready</div>
+        <div class="log-entry info">Click "Run Full Diagnostic" to begin analysis</div>
+    </div>
+
+    <script>
+        // Override console methods to capture output
+        const consoleDiv = document.getElementById('console');
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+
+        function addLogEntry(message, type = 'log') {
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            
+            switch(type) {
+                case 'error':
+                    entry.classList.add('error');
+                    break;
+                case 'warn':
+                    entry.classList.add('warning');
+                    break;
+                case 'success':
+                    if (message.includes('✅')) {
+                        entry.classList.add('success');
+                    }
+                    break;
+                case 'info':
+                    if (message.includes('===') || message.includes('TEST')) {
+                        entry.classList.add('info');
+                    }
+                    break;
+            }
+            
+            entry.textContent = message;
+            consoleDiv.appendChild(entry);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        console.log = function(...args) {
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            addLogEntry(message, 'success');
+            originalLog.apply(console, args);
+        };
+
+        console.error = function(...args) {
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            addLogEntry(message, 'error');
+            originalError.apply(console, args);
+        };
+
+        console.warn = function(...args) {
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            addLogEntry(message, 'warn');
+            originalWarn.apply(console, args);
+        };
+
+        function clearConsole() {
+            consoleDiv.innerHTML = '<div class="log-entry info">Console cleared</div>';
+        }
+
+        async function runDiagnostic() {
+            clearConsole();
+            console.log('🚀 Starting KokaviYAH\'s Guard BaseAgent Diagnostic...');
+            console.log('=' + '='.repeat(60));
+            
+            try {
+                // Load the diagnostic module
+                const script = document.createElement('script');
+                script.type = 'module';
+                script.textContent = `
+                    import('/src/agents/KokaviyahsGuard/diagnostics/BaseAgentDiagnostic.ts')
+                        .then(module => {
+                            console.log('✅ Diagnostic module loaded');
+                            if (module.runBaseAgentDiagnostic) {
+                                const results = module.runBaseAgentDiagnostic();
+                                console.log('\\n=== FINAL DIAGNOSTIC RESULTS ===');
+                                console.log(JSON.stringify(results, null, 2));
+                            }
+                        })
+                        .catch(error => {
+                            console.error('❌ Failed to load diagnostic module:', error.message);
+                            console.error('Stack:', error.stack);
+                            
+                            // Try alternative diagnostic
+                            console.log('\\n=== Running Alternative Diagnostic ===');
+                            checkBaseAgentDirectly();
+                        });
+                `;
+                document.body.appendChild(script);
+                
+            } catch (error) {
+                console.error('❌ Diagnostic failed:', error);
+            }
+        }
+
+        function checkBaseAgentDirectly() {
+            console.log('Checking window.BaseAgent:', typeof window.BaseAgent);
+            console.log('Checking globalThis.BaseAgent:', typeof globalThis.BaseAgent);
+            
+            // Check if we can see the error in the main app
+            console.log('\\nTrying to load App.tsx to reproduce error...');
+            
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.textContent = `
+                import('/src/App.tsx')
+                    .then(() => {
+                        console.log('✅ App.tsx loaded without error!');
+                    })
+                    .catch(error => {
+                        console.error('❌ App.tsx loading error:', error.message);
+                        console.error('This is the same error preventing the app from loading');
+                    });
+            `;
+            document.body.appendChild(script);
+        }
+
+        // Add keyboard shortcut
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                runDiagnostic();
+            }
+        });
+    </script>
+</body>
+</html>

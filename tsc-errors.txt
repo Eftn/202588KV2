@@ -1,0 +1,229 @@
+src/agents/KokaviyahsGuard/agents/authentication/AccessControlAgent.ts(15,34): error TS2304: Cannot find name 'SystemLayer'.
+src/agents/KokaviyahsGuard/agents/authentication/AccessControlAgent.ts(49,21): error TS2339: Property 'context' does not exist on type 'AccessControlAgent'.
+src/agents/KokaviyahsGuard/agents/authentication/IdentityVerificationAgent.ts(653,25): error TS2304: Cannot find name 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/authentication/RequestRouterAgent.ts(40,14): error TS2415: Class 'RequestRouterAgent' incorrectly extends base class 'BaseAgent'.
+  Property 'updateMetrics' is private in type 'RequestRouterAgent' but not in type 'BaseAgent'.
+src/agents/KokaviyahsGuard/agents/authentication/RequestRouterAgent.ts(81,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { request: string; }; outputSchema: { handler: string; params: string; canProceed: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/authentication/RequestRouterAgent.ts(94,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { route: string; }; outputSchema: { success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/authentication/RequestRouterAgent.ts(105,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { path: string; handler: string; }; outputSchema: { success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/authentication/RequestRouterAgent.ts(232,90): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'Error'.
+src/agents/KokaviyahsGuard/agents/authentication/RequestRouterAgent.ts(441,46): error TS2304: Cannot find name 'handler'.
+src/agents/KokaviyahsGuard/agents/authentication/RequestRouterAgent.ts(450,37): error TS2304: Cannot find name 'handler'.
+src/agents/KokaviyahsGuard/agents/authentication/RequestRouterAgent.ts(454,29): error TS2304: Cannot find name 'responseTime'.
+src/agents/KokaviyahsGuard/agents/authentication/RequestRouterAgent.ts(457,13): error TS2304: Cannot find name 'isError'.
+src/agents/KokaviyahsGuard/agents/authentication/RequestRouterAgent.ts(459,39): error TS2304: Cannot find name 'handler'.
+src/agents/KokaviyahsGuard/agents/authentication/SessionManagerAgent.ts(91,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { identity: string; options: string; }; outputSchema: { session: string; token: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/authentication/SessionManagerAgent.ts(104,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { sessionId: string; }; outputSchema: { valid: string; session: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/authentication/SessionManagerAgent.ts(116,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { sessionId: string; }; outputSchema: { success: string; newExpiry: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/authentication/SessionManagerAgent.ts(128,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { sessionId: string; }; outputSchema: { success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/AuditTrailAgent.ts(77,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { entry: string; }; outputSchema: { success: string; auditId: string; hash: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/AuditTrailAgent.ts(90,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { query: string; }; outputSchema: { entries: string; totalCount: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/AuditTrailAgent.ts(102,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { startDate: string; endDate: string; }; outputSchema: { valid: string; errors: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/EncryptionAgent.ts(84,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { data: string; config: string; }; outputSchema: { success: string; encrypted: string; metadata: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/EncryptionAgent.ts(98,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { encrypted: string; metadata: string; }; outputSchema: { success: string; decrypted: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/EncryptionAgent.ts(111,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { algorithm: string; }; outputSchema: { success: string; newKeyId: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/EncryptionAgent.ts(605,39): error TS2339: Property 'generateKey' does not exist on type 'EncryptionAgent'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(32,9): error TS2740: Type 'ValidationAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(33,9): error TS2740: Type 'SanitizationAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(34,9): error TS2740: Type 'EncryptionAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(35,9): error TS2740: Type 'AuditTrailAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(49,9): error TS2740: Type 'ValidationAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(50,9): error TS2740: Type 'SanitizationAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(51,9): error TS2740: Type 'EncryptionAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(52,9): error TS2740: Type 'AuditTrailAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(72,17): error TS2740: Type 'ValidationAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(76,17): error TS2740: Type 'SanitizationAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(80,17): error TS2740: Type 'EncryptionAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/index.ts(85,17): error TS2740: Type 'AuditTrailAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/dataintegrity/SanitizationAgent.ts(82,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { data: string; schema: string; }; outputSchema: { success: string; data: string; changes: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/SanitizationAgent.ts(96,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { html: string; allowedTags: string; }; outputSchema: { sanitized: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/SanitizationAgent.ts(108,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { data: string; }; outputSchema: { threats: string; riskLevel: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/ValidationAgent.ts(66,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { data: string; schema: string; }; outputSchema: { valid: string; errors: string; warnings: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/ValidationAgent.ts(80,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { schema: string; }; outputSchema: { success: string; schemaId: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/dataintegrity/ValidationAgent.ts(92,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { value: string; rule: string; }; outputSchema: { valid: string; error: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/APIGatewayAgent.ts(103,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { endpoint: string; }; outputSchema: { success: string; endpointId: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/APIGatewayAgent.ts(115,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { path: string; method: string; }; outputSchema: { success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/APIGatewayAgent.ts(127,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { request: string; }; outputSchema: { response: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/APIGatewayAgent.ts(482,19): error TS2416: Property 'validateRequest' in type 'APIGatewayAgent' is not assignable to the same property in base type 'BaseAgent'.
+  Type '(request: IApiRequest, validation: any) => Promise<{ valid: boolean; errors?: string[]; }>' is not assignable to type '(request: any) => Promise<{ isValid: boolean; error?: string; }>'.
+    Target signature provides too few arguments. Expected 2 or more, but got 1.
+src/agents/KokaviyahsGuard/agents/execution/APIGatewayAgent.ts(547,13): error TS2416: Property 'updateMetrics' in type 'APIGatewayAgent' is not assignable to the same property in base type 'BaseAgent'.
+  Type '(endpoint: IApiEndpoint, success: boolean, duration: number) => void' is not assignable to type '(success: boolean, processingTime: number, error?: Error) => void'.
+    Types of parameters 'endpoint' and 'success' are incompatible.
+      Type 'boolean' is not assignable to type 'IApiEndpoint'.
+src/agents/KokaviyahsGuard/agents/execution/ResourceManagerAgent.ts(91,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { taskId: string; resources: string; priority: string; }; outputSchema: { reservationId: string; allocated: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/ResourceManagerAgent.ts(105,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { reservationId: string; }; outputSchema: { success: string; released: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/ResourceManagerAgent.ts(117,17): error TS2322: Type '{ name: string; description: string; version: string; outputSchema: { pools: string; utilization: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/ResourceManagerAgent.ts(132,14): error TS2339: Property 'initializeResourcePools' does not exist on type 'ResourceManagerAgent'.
+src/agents/KokaviyahsGuard/agents/execution/TaskExecutorAgent.ts(108,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { task: string; options: string; }; outputSchema: { taskId: string; status: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/TaskExecutorAgent.ts(121,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { taskId: string; }; outputSchema: { success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/TaskExecutorAgent.ts(132,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { taskId: string; }; outputSchema: { task: string; isActive: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/WorkflowOrchestratorAgent.ts(73,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { workflow: string; }; outputSchema: { workflowId: string; success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/WorkflowOrchestratorAgent.ts(85,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { workflowId: string; inputs: string; }; outputSchema: { instanceId: string; status: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/execution/WorkflowOrchestratorAgent.ts(98,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { instanceId: string; }; outputSchema: { instance: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/AnalyticsCollectorAgent.ts(56,13): error TS2416: Property 'events' in type 'AnalyticsCollectorAgent' is not assignable to the same property in base type 'BaseAgent'.
+  Type 'Map<string, IAnalyticsEvent>' is not assignable to type 'Map<string, EventListener[]>'.
+    Type 'IAnalyticsEvent' is missing the following properties from type 'EventListener[]': length, pop, push, concat, and 29 more.
+src/agents/KokaviyahsGuard/agents/feedback/AnalyticsCollectorAgent.ts(123,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { event: string; }; outputSchema: { eventId: string; success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/AnalyticsCollectorAgent.ts(135,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { metric: string; }; outputSchema: { success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/AnalyticsCollectorAgent.ts(146,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { startDate: string; endDate: string; metrics: string; }; outputSchema: { report: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/NotificationManagerAgent.ts(121,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { notification: string; immediate: string; }; outputSchema: { notificationId: string; status: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/NotificationManagerAgent.ts(134,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { subscription: string; }; outputSchema: { subscriptionId: string; success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/NotificationManagerAgent.ts(146,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { notificationId: string; }; outputSchema: { report: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/ResponseFormatterAgent.ts(95,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { content: string; format: string; template: string; options: string; }; outputSchema: { formatted: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/ResponseFormatterAgent.ts(109,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { template: string; }; outputSchema: { success: string; templateId: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/ResponseFormatterAgent.ts(121,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { acceptHeader: string; }; outputSchema: { format: string; quality: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/UserPreferenceAgent.ts(103,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { userId: string; category: string; key: string; value: string; }; outputSchema: { success: string; preferenceId: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/UserPreferenceAgent.ts(118,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { userId: string; category: string; key: string; }; outputSchema: { value: string; metadata: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/feedback/UserPreferenceAgent.ts(132,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { userId: string; category: string; }; outputSchema: { preferences: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/financial/ContractCop.ts(53,25): error TS2304: Cannot find name 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/financial/CostCutterAI.ts(119,25): error TS2304: Cannot find name 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/financial/index.ts(53,25): error TS2304: Cannot find name 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/financial/index.ts(66,14): error TS2515: Non-abstract class 'PaymentPro' does not implement inherited abstract member onInitialize from class 'BaseAgent'.
+src/agents/KokaviyahsGuard/agents/financial/index.ts(105,14): error TS2515: Non-abstract class 'FraudFighter' does not implement inherited abstract member onInitialize from class 'BaseAgent'.
+src/agents/KokaviyahsGuard/agents/financial/index.ts(145,14): error TS2515: Non-abstract class 'WasteWatcher' does not implement inherited abstract member onInitialize from class 'BaseAgent'.
+src/agents/KokaviyahsGuard/agents/financial/index.ts(185,14): error TS2515: Non-abstract class 'ROIRanger' does not implement inherited abstract member onInitialize from class 'BaseAgent'.
+src/agents/KokaviyahsGuard/agents/financial/RevenueRex.ts(48,25): error TS2304: Cannot find name 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/innovation/index.ts(55,14): error TS2654: Non-abstract class 'PredictPro' is missing implementations for the following members of 'InnovationAgentBase': 'onInitialize', 'onProcess'.
+src/agents/KokaviyahsGuard/agents/innovation/index.ts(85,14): error TS2654: Non-abstract class 'PatternPilot' is missing implementations for the following members of 'InnovationAgentBase': 'onInitialize', 'onProcess'.
+src/agents/KokaviyahsGuard/agents/innovation/index.ts(115,14): error TS2654: Non-abstract class 'InsightIQ' is missing implementations for the following members of 'InnovationAgentBase': 'onInitialize', 'onProcess'.
+src/agents/KokaviyahsGuard/agents/innovation/index.ts(145,14): error TS2654: Non-abstract class 'FutureFinder' is missing implementations for the following members of 'InnovationAgentBase': 'onInitialize', 'onProcess'.
+src/agents/KokaviyahsGuard/agents/innovation/index.ts(175,14): error TS2654: Non-abstract class 'InnovatePro' is missing implementations for the following members of 'InnovationAgentBase': 'onInitialize', 'onProcess'.
+src/agents/KokaviyahsGuard/agents/innovation/index.ts(205,14): error TS2654: Non-abstract class 'BenchmarkBoss' is missing implementations for the following members of 'InnovationAgentBase': 'onInitialize', 'onProcess'.
+src/agents/KokaviyahsGuard/agents/innovation/index.ts(235,14): error TS2654: Non-abstract class 'MetricsMaster' is missing implementations for the following members of 'InnovationAgentBase': 'onInitialize', 'onProcess'.
+src/agents/KokaviyahsGuard/agents/innovation/index.ts(265,14): error TS2654: Non-abstract class 'AnalyticsAce' is missing implementations for the following members of 'InnovationAgentBase': 'onInitialize', 'onProcess'.
+src/agents/KokaviyahsGuard/agents/innovation/index.ts(295,14): error TS2654: Non-abstract class 'StrategyScout' is missing implementations for the following members of 'InnovationAgentBase': 'onInitialize', 'onProcess'.
+src/agents/KokaviyahsGuard/agents/intelligence/AnomalyDetectionAgent.ts(116,34): error TS2339: Property 'config' does not exist on type 'AnomalyDetectionAgent'.
+src/agents/KokaviyahsGuard/agents/intelligence/AnomalyDetectionAgent.ts(278,49): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/AnomalyDetectionAgent.ts(694,49): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/AnomalyDetectionAgent.ts(1037,32): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/AnomalyDetectionAgent.ts(1045,50): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/DataSynthesisAgent.ts(298,25): error TS2304: Cannot find name 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(32,9): error TS2740: Type 'PatternRecognitionAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(33,9): error TS2740: Type 'AnomalyDetectionAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(34,9): error TS2740: Type 'PredictiveAnalyticsAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(35,9): error TS2740: Type 'DecisionSupportAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(49,9): error TS2740: Type 'PatternRecognitionAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(50,9): error TS2740: Type 'AnomalyDetectionAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(51,9): error TS2740: Type 'PredictiveAnalyticsAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(52,9): error TS2740: Type 'DecisionSupportAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(72,17): error TS2740: Type 'PatternRecognitionAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(76,17): error TS2740: Type 'AnomalyDetectionAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(80,17): error TS2740: Type 'PredictiveAnalyticsAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/index.ts(84,17): error TS2740: Type 'DecisionSupportAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/intelligence/PatternRecognitionAgent.ts(80,34): error TS2339: Property 'config' does not exist on type 'PatternRecognitionAgent'.
+src/agents/KokaviyahsGuard/agents/intelligence/PatternRecognitionAgent.ts(242,47): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/PatternRecognitionAgent.ts(283,56): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/PatternRecognitionAgent.ts(286,54): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/PatternRecognitionAgent.ts(640,75): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/PatternRecognitionAgent.ts(641,66): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/PatternRecognitionAgent.ts(872,50): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/PersonaDataAgent.ts(720,25): error TS2304: Cannot find name 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/PredictiveAnalyticsAgent.ts(197,34): error TS2339: Property 'config' does not exist on type 'PredictiveAnalyticsAgent'.
+src/agents/KokaviyahsGuard/agents/intelligence/PredictiveAnalyticsAgent.ts(380,64): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/PredictiveAnalyticsAgent.ts(386,61): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/PredictiveAnalyticsAgent.ts(935,32): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/PredictiveAnalyticsAgent.ts(1072,50): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/intelligence/TemporalDataAgent.ts(367,25): error TS2304: Cannot find name 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/monitoring/BaseMonitoringAgent.ts(42,34): error TS2304: Cannot find name 'SystemLayer'.
+src/agents/KokaviyahsGuard/agents/monitoring/BaseMonitoringAgent.ts(94,54): error TS2339: Property 'context' does not exist on type 'BaseMonitoringAgent'.
+src/agents/KokaviyahsGuard/agents/monitoring/BaseMonitoringAgent.ts(104,18): error TS2339: Property 'context' does not exist on type 'BaseMonitoringAgent'.
+src/agents/KokaviyahsGuard/agents/monitoring/BaseMonitoringAgent.ts(107,91): error TS2339: Property 'context' does not exist on type 'BaseMonitoringAgent'.
+src/agents/KokaviyahsGuard/agents/monitoring/BaseMonitoringAgent.ts(186,21): error TS2339: Property 'context' does not exist on type 'BaseMonitoringAgent'.
+src/agents/KokaviyahsGuard/agents/monitoring/BaseMonitoringAgent.ts(191,27): error TS2339: Property 'context' does not exist on type 'BaseMonitoringAgent'.
+src/agents/KokaviyahsGuard/agents/monitoring/BaseMonitoringAgent.ts(191,79): error TS2339: Property 'context' does not exist on type 'BaseMonitoringAgent'.
+src/agents/KokaviyahsGuard/agents/monitoring/BaseMonitoringAgent.ts(202,25): error TS2339: Property 'context' does not exist on type 'BaseMonitoringAgent'.
+src/agents/KokaviyahsGuard/agents/monitoring/BaseMonitoringAgent.ts(203,24): error TS2339: Property 'context' does not exist on type 'BaseMonitoringAgent'.
+src/agents/KokaviyahsGuard/agents/monitoring/BaseMonitoringAgent.ts(234,25): error TS2339: Property 'context' does not exist on type 'BaseMonitoringAgent'.
+src/agents/KokaviyahsGuard/agents/monitoring/ModalMonitor.ts(140,21): error TS2339: Property 'context' does not exist on type 'ModalMonitor'.
+src/agents/KokaviyahsGuard/agents/monitoring/ModalMonitor.ts(145,27): error TS2339: Property 'context' does not exist on type 'ModalMonitor'.
+src/agents/KokaviyahsGuard/agents/monitoring/ModalMonitor.ts(145,79): error TS2339: Property 'context' does not exist on type 'ModalMonitor'.
+src/agents/KokaviyahsGuard/agents/monitoring/ModalMonitor.ts(147,30): error TS2339: Property 'context' does not exist on type 'ModalMonitor'.
+src/agents/KokaviyahsGuard/agents/offline/CacheManagerAgent.ts(108,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { key: string; value: string; ttl: string; tags: string; }; outputSchema: { success: string; evicted: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/CacheManagerAgent.ts(123,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { key: string; }; outputSchema: { value: string; hit: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/CacheManagerAgent.ts(135,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { pattern: string; tags: string; }; outputSchema: { invalidated: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/ConflictResolverAgent.ts(117,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { conflictId: string; strategy: string; resolution: string; }; outputSchema: { success: string; resolvedData: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/ConflictResolverAgent.ts(131,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { localData: string; remoteData: string; baseData: string; }; outputSchema: { hasConflict: string; conflicts: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/ConflictResolverAgent.ts(145,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { localData: string; remoteData: string; strategy: string; }; outputSchema: { mergedData: string; conflicts: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/LocalStorageAgent.ts(115,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { key: string; value: string; storage: string; options: string; }; outputSchema: { success: string; id: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/LocalStorageAgent.ts(130,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { key: string; storage: string; }; outputSchema: { value: string; metadata: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/LocalStorageAgent.ts(143,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { filter: string; options: string; }; outputSchema: { results: string; count: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/SyncCoordinatorAgent.ts(120,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { scope: string; direction: string; force: string; }; outputSchema: { operationId: string; status: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/SyncCoordinatorAgent.ts(134,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { item: string; priority: string; }; outputSchema: { queued: string; position: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/offline/SyncCoordinatorAgent.ts(147,17): error TS2322: Type '{ name: string; description: string; version: string; outputSchema: { activeOperations: string; queueSize: string; connectionState: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/perception/ContextMapperAgent.ts(116,15): error TS2741: Property 'duration' is missing in type '{ timestamp: number; page: any; action: any; context: IUserContext; }' but required in type 'IJourneyStep'.
+src/agents/KokaviyahsGuard/agents/perception/ContextMapperAgent.ts(126,63): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/perception/ContextMapperAgent.ts(140,13): error TS2353: Object literal may only specify known properties, and 'userId' does not exist in type 'IUserContext'.
+src/agents/KokaviyahsGuard/agents/perception/ContextMapperAgent.ts(160,13): error TS2353: Object literal may only specify known properties, and 'type' does not exist in type 'IUserIntent'.
+src/agents/KokaviyahsGuard/agents/perception/ContextMapperAgent.ts(169,24): error TS2339: Property 'type' does not exist on type 'IUserIntent'.
+src/agents/KokaviyahsGuard/agents/perception/ContextMapperAgent.ts(174,24): error TS2339: Property 'type' does not exist on type 'IUserIntent'.
+src/agents/KokaviyahsGuard/agents/perception/ContextMapperAgent.ts(178,51): error TS2367: This comparison appears to be unintentional because the types '"input" | "scroll" | "navigation" | "hover" | "blur" | "click" | "focus"' and '"search"' have no overlap.
+src/agents/KokaviyahsGuard/agents/perception/ContextMapperAgent.ts(179,24): error TS2339: Property 'type' does not exist on type 'IUserIntent'.
+src/agents/KokaviyahsGuard/agents/perception/ContextMapperAgent.ts(184,20): error TS2339: Property 'type' does not exist on type 'IUserIntent'.
+src/agents/KokaviyahsGuard/agents/perception/ContextMapperAgent.ts(206,17): error TS2353: Object literal may only specify known properties, and 'data' does not exist in type 'IContextNode'.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(32,9): error TS2740: Type 'UIObserverAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(33,9): error TS2740: Type 'VisualAnalyzerAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(34,9): error TS2740: Type 'ScoutAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(35,9): error TS2740: Type 'ContextMapperAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(49,9): error TS2740: Type 'UIObserverAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(50,9): error TS2740: Type 'VisualAnalyzerAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(51,9): error TS2740: Type 'ScoutAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(52,9): error TS2740: Type 'ContextMapperAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(72,17): error TS2740: Type 'UIObserverAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(76,17): error TS2740: Type 'VisualAnalyzerAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(79,17): error TS2740: Type 'ScoutAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/index.ts(83,17): error TS2740: Type 'ContextMapperAgent' is missing the following properties from type 'IAgent': id, name, layer, status, and 4 more.
+src/agents/KokaviyahsGuard/agents/perception/UIObserverAgent.ts(142,17): error TS2322: Type 'string' is not assignable to type '{ id?: string; tagName: string; className?: string; text?: string; }'.
+src/agents/KokaviyahsGuard/agents/perception/UIObserverAgent.ts(153,17): error TS2322: Type 'string' is not assignable to type '{ id?: string; tagName: string; className?: string; text?: string; }'.
+src/agents/KokaviyahsGuard/agents/perception/UIObserverAgent.ts(173,13): error TS2739: Type '{ width: number; height: number; }' is missing the following properties from type '{ width: number; height: number; scrollX: number; scrollY: number; }': scrollX, scrollY
+src/agents/KokaviyahsGuard/agents/perception/UIObserverAgent.ts(193,67): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/perception/UIObserverAgent.ts(210,51): error TS2339: Property 'elementCount' does not exist on type 'IUIState'.
+src/agents/KokaviyahsGuard/agents/perception/UIObserverAgent.ts(210,87): error TS2339: Property 'elementCount' does not exist on type 'IUIState'.
+src/agents/KokaviyahsGuard/agents/perception/UIObserverAgent.ts(213,55): error TS2339: Property 'activeElement' does not exist on type 'IUIState'.
+src/agents/KokaviyahsGuard/agents/perception/UIObserverAgent.ts(213,94): error TS2339: Property 'activeElement' does not exist on type 'IUIState'.
+src/agents/KokaviyahsGuard/agents/perception/VisualAnalyzerAgent.ts(151,13): error TS2353: Object literal may only specify known properties, and 'type' does not exist in type 'IVisualAnalysis'.
+src/agents/KokaviyahsGuard/agents/perception/VisualAnalyzerAgent.ts(206,48): error TS2339: Property 'settings' does not exist on type 'AgentConfig'.
+src/agents/KokaviyahsGuard/agents/recovery/ErrorHandlerAgent.ts(92,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { error: string; context: string; }; outputSchema: { handled: string; strategy: string; result: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/ErrorHandlerAgent.ts(106,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { policy: string; }; outputSchema: { success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/ErrorHandlerAgent.ts(117,17): error TS2322: Type '{ name: string; description: string; version: string; outputSchema: { stats: string; recentErrors: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/FallbackCoordinatorAgent.ts(119,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { error: string; config: string; context: string; }; outputSchema: { success: string; result: string; fallbackType: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/FallbackCoordinatorAgent.ts(134,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { config: string; }; outputSchema: { success: string; configId: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/FallbackCoordinatorAgent.ts(146,17): error TS2322: Type '{ name: string; description: string; version: string; outputSchema: { activeExecutions: string; stats: string; degradedModes: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/RetryManagerAgent.ts(100,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { operation: string; config: string; context: string; }; outputSchema: { success: string; result: string; attempts: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/RetryManagerAgent.ts(115,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { operationId: string; }; outputSchema: { success: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/RetryManagerAgent.ts(126,17): error TS2322: Type '{ name: string; description: string; version: string; outputSchema: { active: string; stats: string; recentRetries: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/StateRecoveryAgent.ts(108,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { agentId: string; state: string; metadata: string; }; outputSchema: { snapshotId: string; timestamp: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/StateRecoveryAgent.ts(122,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { agentId: string; snapshotId: string; }; outputSchema: { success: string; state: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/agents/recovery/StateRecoveryAgent.ts(135,17): error TS2322: Type '{ name: string; description: string; version: string; inputSchema: { name: string; description: string; }; outputSchema: { recoveryPointId: string; agentCount: string; }; }' is not assignable to type 'string'.
+src/agents/KokaviyahsGuard/core/EnhancedBaseAgent.ts(113,9): error TS2322: Type 'import("c:/Users/eftn/Desktop/IQ/src/agents/KokaviyahsGuard/core/MasterOrchestrator").AgentStatus' is not assignable to type 'import("c:/Users/eftn/Desktop/IQ/src/agents/KokaviyahsGuard/core/types").AgentStatus'.
+  Each declaration of 'AgentStatus.INITIALIZING' differs in its value, where '"initializing"' was expected but '"INITIALIZING"' was given.
+src/agents/KokaviyahsGuard/diagnostics/UserJourneyDiagnostics.ts(349,14): error TS2515: Non-abstract class 'JourneyAutoHealer' does not implement inherited abstract member onInitialize from class 'BaseAgent'.
+src/agents/KokaviyahsGuard/superagents/AppealsRecoveryCommandCenter.ts(7,5): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/AppealsRecoveryCommandCenter.ts(8,5): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/AppealsRecoveryCommandCenter.ts(24,40): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/AppealsRecoveryCommandCenter.ts(24,51): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/AuditAIDemoIntegration.ts(30,45): error TS2304: Cannot find name 'BaseAgent'.
+src/agents/KokaviyahsGuard/superagents/AuditAutomationMatrix.ts(7,5): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/AuditAutomationMatrix.ts(8,5): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/AuditAutomationMatrix.ts(30,40): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/AuditAutomationMatrix.ts(30,51): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/ClinicalIntelligenceOrchestrator.ts(7,5): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/ClinicalIntelligenceOrchestrator.ts(8,5): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/ClinicalIntelligenceOrchestrator.ts(29,40): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/ClinicalIntelligenceOrchestrator.ts(29,51): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/ComplianceGuardianNetwork.ts(7,5): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/ComplianceGuardianNetwork.ts(8,5): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/ComplianceGuardianNetwork.ts(26,40): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/ComplianceGuardianNetwork.ts(26,51): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/FinancialIntelligenceCommander.ts(7,5): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/FinancialIntelligenceCommander.ts(8,5): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/FinancialIntelligenceCommander.ts(27,40): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/FinancialIntelligenceCommander.ts(27,51): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/InnovationIntelligenceHub.ts(7,5): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/InnovationIntelligenceHub.ts(8,5): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/InnovationIntelligenceHub.ts(30,40): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/InnovationIntelligenceHub.ts(30,51): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/SystemEnhancementCore.ts(7,5): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/SystemEnhancementCore.ts(8,5): error TS2300: Duplicate identifier 'AgentCategory'.
+src/agents/KokaviyahsGuard/superagents/SystemEnhancementCore.ts(25,40): error TS2300: Duplicate identifier 'AgentType'.
+src/agents/KokaviyahsGuard/superagents/SystemEnhancementCore.ts(25,51): error TS2300: Duplicate identifier 'AgentCategory'.

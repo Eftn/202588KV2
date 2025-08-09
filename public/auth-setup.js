@@ -1,0 +1,1 @@
+localStorage.setItem('isAuthenticated', 'true'); localStorage.setItem('authToken', 'demo-token-123'); localStorage.setItem('userEmail', 'demo@claimiq.com'); localStorage.setItem('userRole', 'executive'); localStorage.setItem('userName', 'Demo User'); localStorage.setItem('userId', 'demo-user'); 

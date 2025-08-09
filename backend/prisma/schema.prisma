@@ -1,0 +1,448 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User and Authentication
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  password        String
+  name            String
+  role            UserRole  @default(USER)
+  isActive        Boolean   @default(true)
+  lastLogin       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  sessions        Session[]
+  auditLogs       AuditLog[]
+  claimsCreated   Claim[]   @relation("ClaimCreator")
+  claimsAssigned  Claim[]   @relation("ClaimAssignee")
+  appealsCreated  Appeal[]  @relation("AppealCreator")
+  appealsAssigned Appeal[]  @relation("AppealAssignee")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  
+  @@index([userId])
+}
+
+// Claims Management
+model Claim {
+  id                String        @id @default(cuid())
+  claimNumber       String        @unique
+  patientId         String
+  patient           Patient       @relation(fields: [patientId], references: [id])
+  providerId        String
+  provider          Provider      @relation(fields: [providerId], references: [id])
+  payerId           String
+  payer             Payer         @relation(fields: [payerId], references: [id])
+  
+  dateOfService     DateTime
+  dateSubmitted     DateTime      @default(now())
+  dueDate           DateTime?
+  
+  claimType         ClaimType
+  status            ClaimStatus   @default(PENDING)
+  priority          Priority      @default(NORMAL)
+  
+  billedAmount      Decimal       @db.Decimal(10, 2)
+  allowedAmount     Decimal?      @db.Decimal(10, 2)
+  paidAmount        Decimal?      @db.Decimal(10, 2)
+  adjustmentAmount  Decimal?      @db.Decimal(10, 2)
+  
+  denialCode        String?
+  denialReason      String?
+  
+  aiScore           Int?
+  riskLevel         RiskLevel     @default(LOW)
+  
+  createdById       String
+  createdBy         User          @relation("ClaimCreator", fields: [createdById], references: [id])
+  assignedToId      String?
+  assignedTo        User?         @relation("ClaimAssignee", fields: [assignedToId], references: [id])
+  
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  
+  documents         Document[]
+  notes             ClaimNote[]
+  statusHistory     ClaimStatusHistory[]
+  appeals           Appeal[]
+  auditLogs         AuditLog[]
+  
+  @@index([status])
+  @@index([priority])
+  @@index([patientId])
+  @@index([providerId])
+  @@index([payerId])
+  @@index([dateOfService])
+}
+
+model ClaimStatusHistory {
+  id          String      @id @default(cuid())
+  claimId     String
+  claim       Claim       @relation(fields: [claimId], references: [id])
+  fromStatus  ClaimStatus
+  toStatus    ClaimStatus
+  reason      String?
+  changedBy   String
+  changedAt   DateTime    @default(now())
+  
+  @@index([claimId])
+}
+
+model ClaimNote {
+  id        String   @id @default(cuid())
+  claimId   String
+  claim     Claim    @relation(fields: [claimId], references: [id])
+  note      String   @db.Text
+  createdBy String
+  createdAt DateTime @default(now())
+  
+  @@index([claimId])
+}
+
+// Appeals Management
+model Appeal {
+  id              String        @id @default(cuid())
+  appealNumber    String        @unique
+  claimId         String
+  claim           Claim         @relation(fields: [claimId], references: [id])
+  
+  status          AppealStatus  @default(DRAFT)
+  priority        Priority      @default(NORMAL)
+  
+  appealReason    String        @db.Text
+  supportingDocs  String[]
+  
+  submittedDate   DateTime?
+  dueDate         DateTime?
+  resolvedDate    DateTime?
+  
+  outcome         AppealOutcome?
+  outcomeReason   String?       @db.Text
+  
+  successScore    Int?
+  
+  createdById     String
+  createdBy       User          @relation("AppealCreator", fields: [createdById], references: [id])
+  assignedToId    String?
+  assignedTo      User?         @relation("AppealAssignee", fields: [assignedToId], references: [id])
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  
+  documents       Document[]
+  auditLogs       AuditLog[]
+  
+  @@index([claimId])
+  @@index([status])
+}
+
+// Patient, Provider, Payer
+model Patient {
+  id              String    @id @default(cuid())
+  patientNumber   String    @unique
+  firstName       String
+  lastName        String
+  dateOfBirth     DateTime
+  gender          Gender
+  email           String?
+  phone           String?
+  address         String?
+  city            String?
+  state           String?
+  zipCode         String?
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  claims          Claim[]
+}
+
+model Provider {
+  id              String    @id @default(cuid())
+  providerNumber  String    @unique
+  name            String
+  npi             String    @unique
+  taxId           String?
+  specialty       String?
+  
+  address         String?
+  city            String?
+  state           String?
+  zipCode         String?
+  phone           String?
+  email           String?
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  claims          Claim[]
+}
+
+model Payer {
+  id            String    @id @default(cuid())
+  payerCode     String    @unique
+  name          String
+  
+  address       String?
+  city          String?
+  state         String?
+  zipCode       String?
+  phone         String?
+  email         String?
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  claims        Claim[]
+}
+
+// AI Agents
+model Agent {
+  id            String      @id @default(cuid())
+  name          String
+  type          AgentType
+  status        AgentStatus @default(IDLE)
+  
+  description   String?
+  version       String      @default("1.0.0")
+  
+  lastRunAt     DateTime?
+  totalRuns     Int         @default(0)
+  successRate   Float       @default(0)
+  avgRunTime    Float       @default(0) // in seconds
+  
+  config        Json?
+  
+  isActive      Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  executions    AgentExecution[]
+  metrics       AgentMetric[]
+}
+
+model AgentExecution {
+  id            String          @id @default(cuid())
+  agentId       String
+  agent         Agent           @relation(fields: [agentId], references: [id])
+  
+  status        ExecutionStatus @default(RUNNING)
+  startedAt     DateTime        @default(now())
+  completedAt   DateTime?
+  
+  input         Json?
+  output        Json?
+  error         String?
+  
+  duration      Int?            // in milliseconds
+  
+  @@index([agentId])
+  @@index([status])
+}
+
+model AgentMetric {
+  id          String   @id @default(cuid())
+  agentId     String
+  agent       Agent    @relation(fields: [agentId], references: [id])
+  
+  metricType  String
+  value       Float
+  timestamp   DateTime @default(now())
+  
+  @@index([agentId])
+  @@index([timestamp])
+}
+
+// Documents
+model Document {
+  id          String       @id @default(cuid())
+  filename    String
+  mimeType    String
+  size        Int
+  url         String
+  
+  claimId     String?
+  claim       Claim?       @relation(fields: [claimId], references: [id])
+  
+  appealId    String?
+  appeal      Appeal?      @relation(fields: [appealId], references: [id])
+  
+  uploadedBy  String
+  uploadedAt  DateTime     @default(now())
+  
+  @@index([claimId])
+  @@index([appealId])
+}
+
+// Analytics and Metrics
+model DashboardMetric {
+  id            String   @id @default(cuid())
+  metricType    String
+  value         Float
+  previousValue Float?
+  change        Float?
+  changePercent Float?
+  
+  period        String   // e.g., "daily", "weekly", "monthly"
+  date          DateTime
+  
+  metadata      Json?
+  
+  createdAt     DateTime @default(now())
+  
+  @@unique([metricType, period, date])
+  @@index([metricType])
+  @@index([date])
+}
+
+model DenialAnalytics {
+  id              String   @id @default(cuid())
+  denialCode      String
+  denialReason    String
+  
+  payerId         String
+  providerId      String?
+  
+  count           Int
+  totalAmount     Decimal  @db.Decimal(10, 2)
+  avgAmount       Decimal  @db.Decimal(10, 2)
+  
+  successRate     Float?   // Appeal success rate for this denial type
+  
+  period          String
+  date            DateTime
+  
+  createdAt       DateTime @default(now())
+  
+  @@index([denialCode])
+  @@index([payerId])
+  @@index([date])
+}
+
+// Audit Trail
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  
+  action      String
+  entityType  String
+  entityId    String
+  
+  claimId     String?
+  claim       Claim?   @relation(fields: [claimId], references: [id])
+  
+  appealId    String?
+  appeal      Appeal?  @relation(fields: [appealId], references: [id])
+  
+  oldValues   Json?
+  newValues   Json?
+  
+  ipAddress   String?
+  userAgent   String?
+  
+  createdAt   DateTime @default(now())
+  
+  @@index([userId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+// Enums
+enum UserRole {
+  ADMIN
+  MANAGER
+  USER
+  VIEWER
+}
+
+enum ClaimType {
+  PROFESSIONAL
+  INSTITUTIONAL
+  DENTAL
+}
+
+enum ClaimStatus {
+  PENDING
+  PROCESSING
+  APPROVED
+  DENIED
+  PARTIAL
+  HOLD
+  CLOSED
+}
+
+enum AppealStatus {
+  DRAFT
+  PENDING
+  IN_REVIEW
+  APPROVED
+  DENIED
+  WITHDRAWN
+}
+
+enum AppealOutcome {
+  APPROVED
+  DENIED
+  PARTIAL
+  WITHDRAWN
+}
+
+enum Priority {
+  URGENT
+  HIGH
+  NORMAL
+  LOW
+}
+
+enum RiskLevel {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum AgentType {
+  CLAIM_PROCESSOR
+  APPEAL_ANALYZER
+  FRAUD_DETECTOR
+  RULE_ENGINE
+  ML_PREDICTOR
+}
+
+enum AgentStatus {
+  IDLE
+  RUNNING
+  ERROR
+  MAINTENANCE
+}
+
+enum ExecutionStatus {
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}

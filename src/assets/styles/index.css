@@ -1,0 +1,118 @@
+:root {
+  /* Primary Brand Colors */
+  --deep-navy-blue: #0B1F3A;
+  --azure-blue: #2F80ED;
+  
+  /* Accent & Utility Colors */
+  --ai-lavender: #BDB4F8;
+  --clinical-teal: #0099A8;
+  --payer-gold: #F2C94C;
+  --high-volume-red: #EB5757;
+  
+  /* Neutrals */
+  --charcoal-black: #1C1C1E;
+  --slate-gray: #4F4F4F;
+  --cool-white: #F8F9FB;
+  
+  /* Status Colors */
+  --success-green: #27AE60;
+  --warning-orange: #F2994A;
+  --info-blue: #56CCF2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--charcoal-black);
+  background-color: var(--cool-white);
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+button {
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: var(--azure-blue);
+}
+
+/* Card Styles */
+.card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--azure-blue);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #1a73e8;
+}
+
+.btn-secondary {
+  background-color: white;
+  color: var(--deep-navy-blue);
+  border: 1px solid #e0e0e0;
+}
+
+.btn-secondary:hover {
+  background-color: #f5f5f5;
+}
+
+/* Status Indicators */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-idle {
+  background-color: #f0f0f0;
+  color: var(--slate-gray);
+}
+
+.status-running {
+  background-color: var(--info-blue);
+  color: white;
+}
+
+.status-completed {
+  background-color: var(--success-green);
+  color: white;
+}
+
+.status-error {
+  background-color: var(--high-volume-red);
+  color: white;
+}
